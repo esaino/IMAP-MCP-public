@@ -1,0 +1,38 @@
+[project]
+name = "imap-mcp"
+version = "0.1.0"
+description = "Read-only-first MCP server for iCloud Mail over IMAP, with authorized attachment reading and drafts"
+authors = [
+    { name = "esaino" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=2.2,<3",
+    "openpyxl>=3.1",
+    "pillow>=11",
+    "pypdf>=5",
+    "pypdfium2>=4",
+    "python-docx>=1.1",
+]
+
+[project.scripts]
+imap-mcp = "imap_mcp.cli:main"
+
+[project.optional-dependencies]
+ocr = [
+    "pyobjc-framework-quartz>=11 ; sys_platform == 'darwin'",
+    "pyobjc-framework-vision>=11 ; sys_platform == 'darwin'",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.19,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
