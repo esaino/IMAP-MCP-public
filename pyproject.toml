@@ -1,6 +1,8 @@
 [project]
 name = "imap-mcp"
 version = "0.1.0"
+license = "MIT"
+license-files = ["LICENSE"]
 description = "Read-only-first MCP server for iCloud Mail over IMAP, with authorized attachment reading and drafts"
 authors = [
     { name = "esaino" }
